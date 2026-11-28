@@ -99,13 +99,11 @@
     "description": "Process detachment from terminal session executing suspicious tools or paths",
     "severity": "HIGH"
   },
-
   {
     "indicator": "pam_exec\\.so",
     "description": "Execution of external commands during PAM authentication (Potential credential harvesting or backdoor trigger)",
     "severity": "HIGH"
   },
-  
   {
     "indicator": "printf\\s+['\"].*(\\\\x[0-9a-fA-F]{2}){3,}",
     "description": "Hex-encoded string payload constructed via printf.",
@@ -171,5 +169,5 @@
     "indicator": "\\|\\s*(/usr/bin/|/usr/local/bin/)?python[23]?\\b",
     "description": "Piping raw remote stream directly into Python interpreter",
     "severity": "LOW"
-  },
+  }
 ]
