@@ -35,6 +35,36 @@
     "severity": "CRITICAL"
   },
   {
+    "indicator": "\\bwget\\s+-[a-zA-Z]*q[a-zA-Z]*O-\\s+.*\\|\\s*(ba|z|k|da)?sh",
+    "description": "Quiet payload retrieval piped directly to standard shell execution",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "LD_PRELOAD",
+    "description": "Shared library preloading injection (Userland rootkit technique)",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "auth\\s+sufficient\\s+pam_permit\\.so",
+    "description": "PAM authentication bypass backdoor (Unconditional access granted)",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "\\bbase(64|32)\\s+(-d|--decode)\\s*\\|\\s*(ba|z|k|da)?sh",
+    "description": "Base64/32 decoding invocation piped directly into a shell interpreter.",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "\\brev\\s*\\|\\s*(ba|z|k|da)?sh",
+    "description": "Reversed command string piped directly into a shell interpreter.",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "\\b(python[23]?|perl|php|ruby|lua)\\s+-(c|e|r)\\s*[\"']?.*(socket|subprocess|eval|exec|system)",
+    "description": "Inline script execution using alternative system interpreters.",
+    "severity": "CRITICAL"
+  },
+  {
     "indicator": "\\bcurl\\s+.*-(k|-insecure)",
     "description": "HTTPS request via curl with SSL/TLS verification disabled (Potential malicious download)",
     "severity": "HIGH"
@@ -45,26 +75,6 @@
     "severity": "HIGH"
   },
   {
-    "indicator": "\\bwget\\s+-[a-zA-Z]*q[a-zA-Z]*O-\\s+.*\\|\\s*(ba|z|k|da)?sh",
-    "description": "Quiet payload retrieval piped directly to standard shell execution",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "\\|\\s*(ba|z|k|da)?sh",
-    "description": "Piping raw remote stream directly into shell execution",
-    "severity": "LOW"
-  },
-  {
-    "indicator": "\\|\\s*(/usr/bin/|/usr/local/bin/)?python[23]?\\b",
-    "description": "Piping raw remote stream directly into Python interpreter",
-    "severity": "LOW"
-  },
-  {
-    "indicator": "LD_PRELOAD",
-    "description": "Shared library preloading injection (Userland rootkit technique)",
-    "severity": "CRITICAL"
-  },
-  {
     "indicator": "LD_LIBRARY_PATH",
     "description": "Custom shared library path override attempt",
     "severity": "HIGH"
@@ -73,6 +83,64 @@
     "indicator": "chattr\\s+\\+i",
     "description": "Immutable attribute set on file (Anti-removal/defense evasion)",
     "severity": "HIGH"
+  },
+  {
+    "indicator": "xmrig",
+    "description": "Reference to XMRig cryptocurrency mining binary",
+    "severity": "HIGH"
+  },
+  {
+    "indicator": "stratum\\+tcp://",
+    "description": "Cryptocurrency mining pool connection protocol detected",
+    "severity": "HIGH"
+  },
+  {
+    "indicator": "nohup\\s+((/tmp|/dev/shm|/var/tmp|/run/user(/[0-9]+)?)/|nc|bash\\s+-i|curl|wget)",
+    "description": "Process detachment from terminal session executing suspicious tools or paths",
+    "severity": "HIGH"
+  },
+
+  {
+    "indicator": "pam_exec\\.so",
+    "description": "Execution of external commands during PAM authentication (Potential credential harvesting or backdoor trigger)",
+    "severity": "HIGH"
+  },
+  
+  {
+    "indicator": "printf\\s+['\"].*(\\\\x[0-9a-fA-F]{2}){3,}",
+    "description": "Hex-encoded string payload constructed via printf.",
+    "severity": "HIGH"
+  },
+  {
+    "indicator": "\\bxxd\\s+-r",
+    "description": "Hexadecimal reverse dump utility used to reconstruct obfuscated binary or shell payloads.",
+    "severity": "HIGH"
+  },
+
+  {
+    "indicator": "(/tmp|/dev/shm|/var/tmp|/run/user(/[0-9]+)?)/\\.[a-zA-Z0-9_-]+",
+    "description": "Direct execution of hidden script or binary from non-standard temporary directories.",
+    "severity": "HIGH"
+  },
+  {
+    "indicator": "(dbus-send|busctl)\\s+.*org\\.freedesktop\\.systemd1",
+    "description": "D-Bus messaging used to secretly trigger systemd daemon actions",
+    "severity": "HIGH"
+  },
+  {
+    "indicator": "(hexdump|\\bod\\s+-)",
+    "description": "Binary or octal dumping utility referenced in persistence artifact.",
+    "severity": "MEDIUM"
+  },
+  {
+    "indicator": "eval\\s+(\\$env|%E)\\{",
+    "description": "Udev macro substitution evasion attempt detected in extracted payload",
+    "severity": "MEDIUM"
+  },
+  {
+    "indicator": "\\|\\s*at\\s+(now|[0-9:a-zA-Z+]+)",
+    "description": "Scheduling one-off tasks via 'at' daemon to break process tree visibility",
+    "severity": "MEDIUM"
   },
   {
     "indicator": "chattr\\s+\\+a",
@@ -90,83 +158,18 @@
     "severity": "MEDIUM"
   },
   {
-    "indicator": "xmrig",
-    "description": "Reference to XMRig cryptocurrency mining binary",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "stratum\\+tcp://",
-    "description": "Cryptocurrency mining pool connection protocol detected",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "nohup\\s+((/tmp|/dev/shm|/var/tmp|/run/user(/[0-9]+)?)/|nc|bash\\s+-i|curl|wget)",
-    "description": "Process detachment from terminal session executing suspicious tools or paths",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "auth\\s+sufficient\\s+pam_permit\\.so",
-    "description": "PAM authentication bypass backdoor (Unconditional access granted)",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "pam_exec\\.so",
-    "description": "Execution of external commands during PAM authentication (Potential credential harvesting or backdoor trigger)",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "\\bbase(64|32)\\s+(-d|--decode)\\s*\\|\\s*(ba|z|k|da)?sh",
-    "description": "Base64/32 decoding invocation piped directly into a shell interpreter.",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "printf\\s+['\"].*(\\\\x[0-9a-fA-F]{2}){3,}",
-    "description": "Hex-encoded string payload constructed via printf.",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "\\bxxd\\s+-r",
-    "description": "Hexadecimal reverse dump utility used to reconstruct obfuscated binary or shell payloads.",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "(hexdump|\\bod\\s+-)",
-    "description": "Binary or octal dumping utility referenced in persistence artifact.",
-    "severity": "MEDIUM"
-  },
-  {
-    "indicator": "\\brev\\s*\\|\\s*(ba|z|k|da)?sh",
-    "description": "Reversed command string piped directly into a shell interpreter.",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "\\b(python[23]?|perl|php|ruby|lua)\\s+-(c|e|r)\\s*[\"']?.*(socket|subprocess|eval|exec|system)",
-    "description": "Inline script execution using alternative system interpreters.",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "(/tmp|/dev/shm|/var/tmp|/run/user(/[0-9]+)?)/\\.[a-zA-Z0-9_-]+",
-    "description": "Direct execution of hidden script or binary from non-standard temporary directories.",
-    "severity": "HIGH"
-  },
-  {
-    "indicator": "eval\\s+(\\$env|%E)\\{",
-    "description": "Udev macro substitution evasion attempt detected in extracted payload",
-    "severity": "MEDIUM"
-  },
-  {
-    "indicator": "\\|\\s*at\\s+(now|[0-9:a-zA-Z+]+)",
-    "description": "Scheduling one-off tasks via 'at' daemon to break process tree visibility",
-    "severity": "MEDIUM"
-  },
-  {
-    "indicator": "(dbus-send|busctl)\\s+.*org\\.freedesktop\\.systemd1",
-    "description": "D-Bus messaging used to secretly trigger systemd daemon actions",
-    "severity": "HIGH"
-  },
-  {
     "indicator": "@reboot",
     "description": "Non-standard schedule directive: Executes payload automatically on system startup",
     "severity": "LOW"
-  }
+  },
+    {
+    "indicator": "\\|\\s*(ba|z|k|da)?sh",
+    "description": "Piping raw remote stream directly into shell execution",
+    "severity": "LOW"
+  },
+  {
+    "indicator": "\\|\\s*(/usr/bin/|/usr/local/bin/)?python[23]?\\b",
+    "description": "Piping raw remote stream directly into Python interpreter",
+    "severity": "LOW"
+  },
 ]
