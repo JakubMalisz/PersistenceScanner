@@ -160,7 +160,7 @@
     "description": "Non-standard schedule directive: Executes payload automatically on system startup",
     "severity": "LOW"
   },
-    {
+  {
     "indicator": "\\|\\s*(ba|z|k|da)?sh",
     "description": "Piping raw remote stream directly into shell execution",
     "severity": "LOW"
