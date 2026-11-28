@@ -74,7 +74,7 @@ ACTION=="add", SUBSYSTEM=="net", KERNEL=="eth0", RUN+="/bin/sh -c 'echo \"python
 
 **Vector:** Rather than executing suspicious shell commands directly via `ExecStart=`, attackers use the `Environment=` directive to inject a malicious shared library (`LD_PRELOAD`) into a clean, legitimate system daemon (`/usr/sbin/sshd`). When `systemd` starts the unit, the dynamic linker maps the hidden library into the daemon's address space, enabling function hooking (e.g., authentication bypass) while keeping `ExecStart=` completely benign.
 
-**Simulated File:** `test.service`
+**Simulated File:** `test.service` *(standalone unit simulating a hijacked daemon)*
 
 ```
 [Unit]
