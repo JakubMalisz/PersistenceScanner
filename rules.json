@@ -63,7 +63,7 @@
     "indicator": "\\b(python([23](\\.[0-9]+)?)?|perl|php|ruby|lua)(?:\\s+-[a-zA-Z0-9]+)*\\s+-[a-zA-Z]*(c|e|r)(?:\\s+|\\\\?[\"']).*\\b(socket|subprocess|pty|os\\.dup2|eval|exec|system|urllib)\\b",
     "description": "Fileless command or reverse shell execution via inline scripting interpreter.",
     "severity": "CRITICAL"
-  }
+  },
   {
     "indicator": "\\bcurl\\s+.*-(k|-insecure)",
     "description": "HTTPS request via curl with SSL/TLS verification disabled (Potential malicious download)",
