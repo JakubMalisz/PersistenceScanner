@@ -3,6 +3,8 @@
 [![Language: Go](https://img.shields.io/badge/Language-Go-00ADD8.svg)](https://go.dev/)
 [![Platform: Linux](https://img.shields.io/badge/Platform-Linux-FCC624.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Vectors](https://img.shields.io/badge/Persistence%20Vectors-5%20Modules-0078D4?style=flat-square)
+![Signatures](https://img.shields.io/badge/Detection%20Rules-34%20Signatures-2EA44F?style=flat-square)
 
 ## TL;DR
 
@@ -129,7 +131,7 @@ When a threat is identified, the engine constructs a standardized `core.Alert` s
 To verify the detection capabilities of each module against various persistence and evasion vectors, refer to the [TESTING.md](TESTING.md) document.
 
 ## Acknowledgments & Sources: 
-The database was generated and optimized based on public infosec community research and recognized open-source projects. Malicious behavior signatures draw directly from:
+The database was created and optimized based on public infosec community research and recognized open-source projects. Malicious behavior signatures draw directly from:
 
 - MITRE ATT&CK® Framework
 
