@@ -60,7 +60,7 @@
     "severity": "CRITICAL"
   },
   {
-    "indicator": "\\b(python([23](\\.[0-9]+)?)?|perl|php|ruby|lua)(?:\\s+-[a-zA-Z0-9]+)*\\s+-[a-zA-Z]*(c|e|r)(?=\\s|[\"']).*(socket|subprocess|pty|os\\.dup2|eval|exec|system|urllib)",
+    "indicator": "\\b(python([23](\\.[0-9]+)?)?|perl|php|ruby|lua)(?:\\s+-[a-zA-Z0-9]+)*\\s+-[a-zA-Z]*(c|e|r)(?:\\s+|\\\\?[\"']).*(socket|subprocess|pty|os\\.dup2|eval|exec|system|urllib)",
     "description": "Fileless command or reverse shell execution via inline scripting interpreter.",
     "severity": "CRITICAL"
   },
