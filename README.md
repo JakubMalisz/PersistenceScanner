@@ -128,7 +128,7 @@ When a threat is identified, the engine constructs a standardized `core.Alert` s
 
 To verify the detection capabilities of each module against various persistence and evasion vectors, refer to the [TESTING.md](TESTING.md) document.
 
-## Acknowledgments & Sources (Pattern Authors): 
+## Acknowledgments & Sources: 
 The database was generated and optimized based on public infosec community research and recognized open-source projects. Malicious behavior signatures draw directly from:
 
 - MITRE ATT&CK® Framework
