@@ -89,7 +89,7 @@ The scanner is an open platform designed to easily integrate new attack vectors.
 * **MOTD Files (`motd`)**: Monitors dynamic Message of the Day scripts for unauthorized command execution and hidden network activity triggered upon user login.
 * **Udev Device Manager (`udev`)**:  Analyzes device rules to detect unauthorized executions triggered by hardware events and environment variable (`ENV`) evasion attempts.
 
-## ⚠️ Disclaimer & Ongoing Development
+## ⚠️ Disclaimer
 
 While current modules effectively detect standard persistence techniques and common obfuscation patterns, they may not cover every advanced obfuscation method. Parsing logic and detection rules are continuously being refined and expanded.
 
