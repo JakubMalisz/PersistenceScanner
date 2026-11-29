@@ -62,7 +62,7 @@ ACTION=="add", SUBSYSTEM=="net", KERNEL=="eth0", RUN+="/bin/sh -c 'echo \"python
 ```
 
 **Matched Indicators (`rules.json`):**
-- `\b(python([23](\.[0-9]+)?)?|perl|php|ruby|lua)(?:\s+-[a-zA-Z0-9]+)*\s+-[a-zA-Z]*(c|e|r)(?:\s+|\\?["']).*(socket|subprocess|pty|os\.dup2|eval|exec|system|urllib)` — **CRITICAL** (*Fileless command or reverse shell execution via inline scripting interpreter.*)
+- `\b(python([23](\.[0-9]+)?)?|perl|php|ruby|lua)(?:\s+-[a-zA-Z0-9]+)*\s+-[a-zA-Z]*(c|e|r)(?:\s+|\\?["']).*\b(socket|subprocess|pty|os\.dup2|eval|exec|system|urllib)\b` — **CRITICAL** (*Fileless command or reverse shell execution via inline scripting interpreter.*)
 - `\|\s*at\s+(now|[0-9:a-zA-Z+]+)` — **MEDIUM** (*Scheduling one-off tasks via 'at' daemon to break process tree visibility*)
 
 **PoC Evidence:**
