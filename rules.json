@@ -1,12 +1,17 @@
 [
   {
-    "indicator": "\\bnc\\s+-e",
-    "description": "Reverse shell attempt using netcat with execution flag",
+    "indicator": "\\bnc\\b.*\\s+-[ec](?:\\s|/|$)",
+    "description": "Reverse shell or command execution via netcat (nc).",
     "severity": "CRITICAL"
   },
   {
-    "indicator": "\\bncat\\s+--exec",
-    "description": "Reverse shell attempt using Ncat with execution flag",
+    "indicator": "\\bncat\\b.*\\s+(?:-[ec](?:\\s|/|$)|--(?:sh-|lua-)?exec(?:\\s|=|$))",
+    "description": "Reverse shell or command execution via Nmap ncat.",
+    "severity": "CRITICAL"
+  },
+  {
+    "indicator": "\\bsocat\\b.*\\b(exec|EXEC|system|SYSTEM):",
+    "description": "Reverse shell or command relay via socat.",
     "severity": "CRITICAL"
   },
   {
@@ -22,11 +27,6 @@
   {
     "indicator": "/dev/udp/",
     "description": "Direct use of Bash pseudo-device for outbound UDP connection (Reverse shell)",
-    "severity": "CRITICAL"
-  },
-  {
-    "indicator": "\\bsocat\\s+(exec|EXEC):",
-    "description": "Socat execution relay attempt (Reverse shell or port forwarding)",
     "severity": "CRITICAL"
   },
   {
@@ -60,8 +60,8 @@
     "severity": "CRITICAL"
   },
   {
-    "indicator": "\\b(python[23]?|perl|php|ruby|lua)\\s+-(c|e|r)\\s*[\"']?.*(socket|subprocess|eval|exec|system)",
-    "description": "Inline script execution using alternative system interpreters.",
+    "indicator": "\\b(python([23](\\.[0-9]+)?)?|perl|php|ruby|lua)(?:\\s+-[a-zA-Z0-9]+)*\\s+-[a-zA-Z]*(c|e|r)(?=\\s|[\"']).*(socket|subprocess|pty|os\\.dup2|eval|exec|system|urllib)",
+    "description": "Fileless command or reverse shell execution via inline scripting interpreter.",
     "severity": "CRITICAL"
   },
   {
