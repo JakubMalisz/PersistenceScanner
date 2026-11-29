@@ -81,7 +81,7 @@ graph TD
 
 ## Built-in Analysis Modules
 
-The scanner is an open platform designed to easily integrate new attack vectors. The current release comes pre-packaged with baseline analyzers targeting the most common Linux backdoor locations:
+The scanner is an open platform designed to easily integrate new attack vectors. The current release comes pre-packaged with baseline analyzers targeting common Linux backdoor locations:
 
 * **Cron Persistence (`cron`)**: Analyzes system crontabs, user spools, and periodic execution directories (`cron.daily`, etc.) for unauthorized background tasks, `@reboot` directives, and environment variable injections (e.g., `LD_PRELOAD`).
 * **Pluggable Authentication Modules (`pam`)**: Inspects `/etc/pam.d/` configurations to detect authentication bypass backdoors (e.g., `auth sufficient pam_permit.so`) and malicious external command hooks.
