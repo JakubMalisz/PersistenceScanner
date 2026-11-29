@@ -146,8 +146,9 @@ WantedBy=multi-user.target
 ```
 
 **Matched Indicators (`rules.json`):**
-- `rev\s*\|\s*(ba|z|k|da)?sh` — **CRITICAL** (*Reversed command string piped directly into a shell interpreter.*)
 - `\|\s*(ba|z|k|da)?sh` — **LOW** (*Piping raw remote stream directly into shell execution*)
+- `rev\s*\|\s*(ba|z|k|da)?sh` — **CRITICAL** (*Reversed command string piped directly into a shell interpreter.*)
+
 
 **PoC Evidence:**
 
