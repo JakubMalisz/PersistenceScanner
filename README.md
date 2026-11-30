@@ -128,11 +128,11 @@ When a threat is identified, the engine constructs a standardized `core.Alert` s
 
 To verify the detection capabilities of each module against various persistence and evasion vectors, refer to the [TESTING.md](TESTING.md) document.
 
-## Acknowledgments & Sources: 
-The database was created and optimized based on public infosec community research and recognized open-source projects. Malicious behavior signatures draw from:
+## Acknowledgments & Sources
+The detection scope and signature database were designed based on public infosec research, threat taxonomies, and recognized open-source projects:
 
-- MITRE ATT&CK® Framework
-
+- MITRE ATT&CK® Framework – threat taxonomy used to define the scanner's detection scope across Linux persistence
+  
 - GTFOBins (Emilio Pinna, Andrea Cardaci, and the community) – patterns for abusing native Unix/Linux binaries.
 
 - PentestMonkey – original interactive shell vectors (Reverse Shell Cheatsheet).
