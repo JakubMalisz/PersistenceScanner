@@ -106,7 +106,7 @@ WantedBy=multi-user.target
 
 ### PoC 2.2: Systemd Reverse Shell via Socat (Reordered Arguments)
 
-**Vector:** Attackers deploy a persistent background service using `socat` with channel arguments (`TCP:` placed before `EXEC:`) and `Restart=always` so `systemd` maintains an active bidirectional shell session and automatically reconnects if the connection drops.
+**Vector:** Attackers deploy a persistent background service using `socat` with channel arguments and `Restart=always` so `systemd` maintains an active bidirectional shell session and automatically reconnects if the connection drops.
 
 **Simulated File:** `systemd-net.service`
 
