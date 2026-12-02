@@ -68,7 +68,7 @@ func main() {
 		fmt.Printf("[-] Fetching error")
 		os.Exit(1)
 	}
-	fmt.Println("[+] Detection rules fetched successfuly\n")
+	fmt.Println("[+] Detection rules fetched successfully\n")
 	fmt.Printf("[*] Number of rules: %d\n", len(fetchedRules))
 
 	for {
