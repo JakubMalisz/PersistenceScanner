@@ -145,4 +145,4 @@ The detection scope and signature database were designed based on public infosec
 
 - PentestMonkey – original interactive shell vectors (Reverse Shell Cheatsheet).
 
-- PayloadsAllTheThings (SwisskyRepo) – advanced defense evasion techniques and one-liners.
+- PayloadsAllTheThings (SwisskyRepo) – defense evasion techniques and one-liners.
