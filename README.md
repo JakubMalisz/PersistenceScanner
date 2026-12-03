@@ -10,7 +10,7 @@
 
 Modular, Go-based Blue Team utility designed to hunt for backdoors, rootkits, and persistence mechanisms across Linux environments. 
 
-Instead of relying on easily bypassed basic string matching, it uses a centralized, dynamic JSON Threat Intelligence feed and a pre-compiled Regular Expression engine. This allows it to effectively catch common attacker obfuscation techniques, such as hidden memory execution, absolute path overrides, and whitespace manipulation.
+Instead of relying on easily bypassed basic string matching, it uses a centralized, dynamic JSON Threat Intelligence feed and a Regular Expression engine. This allows it to effectively catch common attacker obfuscation techniques, such as hidden memory execution, absolute path overrides, and whitespace manipulation.
 
 * **Core Tech:** Go (Golang)
 * **Key Advantage:** Plug-and-play architecture allowing seamless integration of new detection modules.
@@ -88,6 +88,14 @@ The scanner is an open platform designed to easily integrate new attack vectors.
 * **Systemd Services (`systemd`)**: Scans service unit files across the system for embedded reverse shells, interactive interpreters, and unauthorized payload executions in directives.
 * **MOTD Files (`motd`)**: Monitors dynamic Message of the Day scripts for unauthorized command execution and hidden network activity triggered upon user login.
 * **Udev Device Manager (`udev`)**:  Analyzes device rules to detect unauthorized executions triggered by hardware events and environment variable (`ENV`) evasion attempts.
+
+## Design Scope
+
+This tool is a hands-on educational security project created to explore Linux persistence internals by building a lightweight CLI utility in Go.
+
+* **Configuration Analysis:** The scanner performs line-by-line pattern matching directly on configuration files and startup scripts (with basic whitespace normalization and line-continuation handling) to surface clear persistence indicators.
+* **Boundaries:** The tool analyzes configuration text only. It does not recursively follow external file paths or inspect compiled binaries.
+* **No Offline Mode:** Because the scanner fetches its ruleset from GitHub on startup, it requires an active internet connection and cannot run on network-isolated machines.
 
 ## ⚠️ Disclaimer
 
