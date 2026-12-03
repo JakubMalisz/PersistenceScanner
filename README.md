@@ -96,7 +96,8 @@ This tool is a hands-on educational security project created to explore Linux pe
 * **Configuration Analysis:** The scanner performs line-by-line pattern matching directly on configuration files and startup scripts (with basic whitespace normalization and line-continuation handling) to surface clear persistence indicators.
 * **Boundaries:** The tool analyzes configuration text only. It does not recursively follow external file paths or inspect compiled binaries.
 * **No Offline Mode:** Because the scanner fetches its ruleset from GitHub on startup, it requires an active internet connection and cannot run on network-isolated machines.
-
+* **Targeted Vector Coverage:** The scanner focuses on a selected set of system mechanisms rather than attempting exhaustive coverage of all Linux persistence vectors.
+  
 ## ⚠️ Disclaimer
 
 While current modules effectively detect standard persistence techniques and common obfuscation patterns, they may not cover every advanced obfuscation method.
