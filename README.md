@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-Modular, Go-based Blue Team utility designed to hunt for persistence mechanisms across Linux environments. 
+Modular, Go-based Blue Team utility designed to hunt for common persistence mechanisms across Linux environments. 
 
 Instead of relying on easily bypassed basic string matching, it uses a remotely fetched JSON signature feed and regular expressions. This allows it to effectively catch common attacker obfuscation techniques, such as absolute path overrides, and whitespace manipulation.
 
