@@ -139,10 +139,10 @@ To verify the detection capabilities of each module against various persistence 
 ## Acknowledgments & Sources
 The detection scope and signature database were designed based on public infosec research, threat taxonomies, and recognized open-source projects:
 
-- MITRE ATT&CK® Framework – threat taxonomy used to define the scanner's detection scope across Linux persistence
+* **MITRE ATT&CK® Framework** - threat taxonomy used to define the scanner's detection scope across Linux persistence
   
-- GTFOBins (Emilio Pinna, Andrea Cardaci, and the community) – patterns for abusing native Unix/Linux binaries.
+* **GTFOBins** - patterns for abusing native Unix/Linux binaries.
 
-- PentestMonkey – original interactive shell vectors (Reverse Shell Cheatsheet).
+* **PentestMonkey** - classic interactive shell vectors (Reverse Shell Cheatsheet).
 
-- PayloadsAllTheThings (SwisskyRepo) – defense evasion techniques and one-liners.
+* **PayloadsAllTheThings (SwisskyRepo)** - defense evasion techniques and one-liners.
