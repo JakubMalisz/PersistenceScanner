@@ -8,9 +8,9 @@
 
 ## TL;DR
 
-Modular, Go-based Blue Team utility designed to hunt for backdoors, rootkits, and persistence mechanisms across Linux environments. 
+Modular, Go-based Blue Team utility designed to hunt for persistence mechanisms across Linux environments. 
 
-Instead of relying on easily bypassed basic string matching, it uses a centralized, dynamic JSON Threat Intelligence feed and a Regular Expression engine. This allows it to effectively catch common attacker obfuscation techniques, such as hidden memory execution, absolute path overrides, and whitespace manipulation.
+Instead of relying on easily bypassed basic string matching, it uses a remotely fetched JSON signature feed and regular expressions. This allows it to effectively catch common attacker obfuscation techniques, such as absolute path overrides, and whitespace manipulation.
 
 * **Core Tech:** Go (Golang)
 * **Key Advantage:** Plug-and-play architecture allowing seamless integration of new detection modules.
@@ -30,7 +30,7 @@ The flowchart below illustrates the data flow within the application, from start
 graph TD
     A["User CLI:<br/>./pscanner"] -->|Module Selection| B("main.go:<br/>Orchestrator")
 
-    subgraph "Threat Intelligence"
+    subgraph "Remote Ruleset"
     B -->|1. Fetches rules.json| C["internal/feed"]
     C -->|HTTP Request| D[("Remote GitHub<br/>Repository")]
     D -->|Returns JSON file| C
@@ -67,7 +67,7 @@ graph TD
 ### 2. Concurrent Directory Scanner (`scanner/`)
 
 * Built using Go routines and channels (`chan core.FileData`).
-* Efficiently traverses deep directory structures, streaming file paths and their raw contents asynchronously to minimize memory footprints and execution overhead.
+* Efficiently traverses deep directory structures, streaming file paths and their contents asynchronously.
 
 ### 3. Threat Intelligence Feed (`internal/feed`)
 
