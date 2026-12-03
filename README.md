@@ -100,7 +100,7 @@ This tool is a hands-on educational security project created to explore Linux pe
   
 ## ⚠️ Disclaimer
 
-While current modules effectively detect standard persistence techniques and common obfuscation patterns, they may not cover every advanced obfuscation method.
+While current modules effectively detect standard persistence techniques and common obfuscation patterns, they do not cover every advanced obfuscation method.
 
 **Note on False Positives (FPs):** Because the tool relies on regex-based analysis of system configurations, False Positives (FPs) may occasionally occur. Highly customized administrative scripts or legitimate system updates might use structures that overlap with `LOW` and `MEDIUM` severity threat signatures. Analysts are always advised to manually verify the context of flagged alerts.
 
